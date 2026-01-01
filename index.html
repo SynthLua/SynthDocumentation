@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynthLib UI | Documentation</title>
+    <style>
+        :root {
+            --bg-dark: #0f111a;
+            --bg-panel: #161b22;
+            --accent: #7d5fd3; /* Synth Purple */
+            --accent-hover: #6648bf;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --code-bg: #21262d;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-panel);
+            height: 100vh;
+            position: fixed;
+            padding: 25px;
+            border-right: 1px solid #30363d;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            display: block;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-group {
+            margin-bottom: 30px;
+        }
+
+        .nav-header {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            display: block;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(125, 95, 211, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: rgba(125, 95, 211, 0.15);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 50px 80px;
+            flex: 1;
+            max-width: 1200px;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 15px; font-weight: 800; }
+        .subtitle { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 50px; }
+        
+        h2 { 
+            font-size: 1.8rem; 
+            margin-top: 60px; 
+            margin-bottom: 25px; 
+            color: #fff; 
+            border-bottom: 1px solid #30363d; 
+            padding-bottom: 15px; 
+        }
+        
+        h3 { font-size: 1.3rem; margin-top: 35px; margin-bottom: 15px; color: var(--accent); }
+        p { line-height: 1.7; color: #c9d1d9; margin-bottom: 20px; font-size: 1.05rem; }
+        
+        ul { margin-left: 20px; margin-bottom: 20px; line-height: 1.7; color: #c9d1d9; }
+        li { margin-bottom: 8px; }
+        
+        strong { color: #fff; }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 25px;
+            border: 1px solid #30363d;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            color: #e6edf3;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Syntax Highlighting */
+        .token-func { color: #d2a8ff; }
+        .token-string { color: #a5d6ff; }
+        .token-keyword { color: #ff7b72; }
+        .token-comment { color: #8b949e; font-style: italic; }
+        .token-num { color: #79c0ff; }
+        .token-prop { color: #7ee787; }
+
+        /* Copy Button */
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+        /* Component Cards */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .comp-card {
+            background: var(--bg-panel);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .comp-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .comp-title { font-weight: bold; color: var(--accent); margin-bottom: 8px; display: block; }
+        .comp-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="#" class="logo">SynthLib UI</a>
+        
+        <div class="nav-group">
+            <div class="nav-header">Getting Started</div>
+            <a href="#installation" class="nav-link">Installation</a>
+            <a href="#hierarchy" class="nav-link">Structure & Init</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Components</div>
+            <a href="#containers" class="nav-link">Containers</a>
+            <a href="#basic-elements" class="nav-link">Basic Elements</a>
+            <a href="#toggles" class="nav-link">Toggles & Chaining</a>
+            <a href="#inputs" class="nav-link">Inputs & Sliders</a>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-header">Advanced</div>
+            <a href="#popups" class="nav-link">Popups & Warnings</a>
+            <a href="#config-sys" class="nav-link">Config System</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="intro">
+            <h1>SynthLib UI</h1>
+            <p class="subtitle">A modern, modular, and config-ready UI Library for Luau.</p>
+        </section>
+
+        <section id="installation">
+            <h2>Installation</h2>
+            <p>Load the library into your script using <code>loadstring</code>. Ensure this is at the very top of your script.</p>
+            
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code><span class="token-keyword">local</span> library = <span class="token-func">loadstring</span>(game:<span class="token-func">HttpGet</span>(<span class="token-string">'https://raw.githubusercontent.com/Awakenchan/jan/main/JanModifiedSource'</span>))()</code></pre>
+        </section>
+
+        <section id="hierarchy">
+            <h2>Structure & Initialization</h2>
+            <p>SynthLib uses a strict hierarchy. You must create containers in this specific order before adding interactive elements.</p>
+            
+            <div class="component-grid">
+                <div class="comp-card">
+                    <span class="comp-title">1. Window</span>
+                    <span class="comp-desc">The main GUI instance (created automatically).</span>
+                </div>
+                <div class="comp-card">
+                    <span class="comp-title">2. Tab</span>
+                    <span class="comp-desc">Top-level categories (e.g., Legit, Visuals).</span>
+                </div>
+                <div class="comp-card">
+                    <span class="comp-title">3. Column</span>
+                    <span class="comp-desc">Vertical layout splits (Left/Right).</span>
+                </div>
+                <div class="comp-card">
+                    <span class="comp-title">4. Section</span>
+                    <span class="comp-desc">Group boxes for specific features.</span>
+                </div>
+            </div>
+
+            <h3>Finalization</h3>
+            <p><strong>Crucial:</strong> You must call <code>Init()</code> at the end of your script to render the UI.</p>
+            <pre><code><span class="token-comment">-- Your UI code goes here...</span>
+
+library:<span class="token-func">Init</span>()
+library:<span class="token-func">selectTab</span>(library.tabs[1]) <span class="token-comment">-- Select default tab</span></code></pre>
+        </section>
+
+        <section id="containers">
+            <h2>Containers</h2>
+            
+            <h3>Creating Tabs & Columns</h3>
+            <pre><code><span class="token-keyword">local</span> MainTab = library:<span class="token-func">AddTab</span>(<span class="token-string">"Main"</span>)
+<span class="token-keyword">local</span> LeftCol = MainTab:<span class="token-func">AddColumn</span>()
+<span class="token-keyword">local</span> RightCol = MainTab:<span class="token-func">AddColumn</span>()
+
+<span class="token-keyword">local</span> AimSection = LeftCol:<span class="token-func">AddSection</span>(<span class="token-string">"Aimbot"</span>)</code></pre>
+        </section>
+
+        <section id="basic-elements">
+            <h2>Basic Elements</h2>
+
+            <h3>Button</h3>
+            <pre><code>AimSection:<span class="token-func">AddButton</span>({
+    text = <span class="token-string">"Click Me"</span>,
+    callback = <span class="token-keyword">function</span>()
+        <span class="token-func">print</span>(<span class="token-string">"Button Pressed"</span>)
+    <span class="token-keyword">end</span>
+})</code></pre>
+
+            <h3>Divider</h3>
+            <p>Visual separator with text.</p>
+            <pre><code>AimSection:<span class="token-func">AddDivider</span>(<span class="token-string">"Settings"</span>)</code></pre>
+        </section>
+
+        <section id="toggles">
+            <h2>Toggles & Chaining</h2>
+            <p>SynthLib allows you to "chain" addons like Keybinds and Color Pickers directly to a toggle.</p>
+
+            <h3>Standard Toggle</h3>
+            <pre><code>AimSection:<span class="token-func">AddToggle</span>({
+    text = <span class="token-string">"Enabled"</span>,
+    flag = <span class="token-string">"AimEnabled"</span>, <span class="token-comment">-- Unique ID for Configs</span>
+    default = <span class="token-keyword">false</span>,
+    callback = <span class="token-keyword">function</span>(bool)
+        <span class="token-func">warn</span>(<span class="token-string">"Toggled: "</span>, bool)
+    <span class="token-keyword">end</span>
+})</code></pre>
+
+            <h3>Toggle with Color & Bind</h3>
+            <pre><code>AimSection:<span class="token-func">AddToggle</span>({
+    text = <span class="token-string">"ESP"</span>, 
+    flag = <span class="token-string">"EspToggle"</span>
+}):<span class="token-func">AddColor</span>({
+    flag = <span class="token-string">"EspColor"</span>, 
+    color = Color3.fromRGB(255, 0, 0),
+    callback = <span class="token-keyword">function</span>(color) 
+        <span class="token-comment">-- Update Color</span>
+    <span class="token-keyword">end</span>
+}):<span class="token-func">AddBind</span>({
+    flag = <span class="token-string">"EspBind"</span>,
+    key = <span class="token-string">"P"</span>,
+    callback = <span class="token-keyword">function</span>() 
+        <span class="token-comment">-- Key Pressed</span>
+    <span class="token-keyword">end</span>
+})</code></pre>
+        </section>
+
+        <section id="inputs">
+            <h2>Inputs & Sliders</h2>
+
+            <h3>Slider</h3>
+            <pre><code>AimSection:<span class="token-func">AddSlider</span>({
+    text = <span class="token-string">"FOV Radius"</span>,
+    flag = <span class="token-string">"FovRadius"</span>,
+    min = 0,
+    max = 500,
+    value = 100,
+    suffix = <span class="token-string">"°"</span> <span class="token-comment">-- Appends unit to text</span>
+})</code></pre>
+
+            <h3>Dropdown (List)</h3>
+            <pre><code>AimSection:<span class="token-func">AddList</span>({
+    text = <span class="token-string">"Hitbox"</span>,
+    flag = <span class="token-string">"HitboxSelection"</span>,
+    value = <span class="token-string">"Head"</span>,
+    values = {<span class="token-string">"Head"</span>, <span class="token-string">"Torso"</span>, <span class="token-string">"Legs"</span>},
+    callback = <span class="token-keyword">function</span>(selected)
+        <span class="token-func">print</span>(selected)
+    <span class="token-keyword">end</span>
+})</code></pre>
+        </section>
+
+        <section id="config-sys">
+            <h2>Config System</h2>
+            <p>The library has a built-in JSON config manager.</p>
+
+            <ul>
+                <li><code>library:GetConfigs()</code>: Returns a table of file names in the folder.</li>
+                <li><code>library:SaveConfig(name)</code>: Saves all active flags to <code>name.json</code>.</li>
+                <li><code>library:LoadConfig(name)</code>: Reads <code>name.json</code> and updates UI + callbacks.</li>
+            </ul>
+
+            <pre><code><span class="token-comment">-- Example: Save Button</span>
+SettingsSection:<span class="token-func">AddButton</span>({
+    text = <span class="token-string">"Save Config"</span>,
+    callback = <span class="token-keyword">function</span>()
+        library:<span class="token-func">SaveConfig</span>(<span class="token-string">"MySettings"</span>)
+    <span class="token-keyword">end</span>
+})</code></pre>
+        </section>
+
+        <footer style="margin-top: 100px; padding-bottom: 50px; color: var(--text-muted); text-align: center; border-top: 1px solid #30363d; padding-top: 30px;">
+            <p>SynthLib UI Documentation | Generated for Luau</p>
+        </footer>
+    </main>
+
+    <script>
+        // Copy functionality
+        function copyCode(btn) {
+            const pre = btn.parentElement;
+            const code = pre.querySelector('code');
+            
+            navigator.clipboard.writeText(code.innerText).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied!";
+                btn.style.borderColor = "#7ee787";
+                btn.style.color = "#7ee787";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.borderColor = "";
+                    btn.style.color = "";
+                }, 2000);
+            });
+        }
+
+        // Active Link Highlighter
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
